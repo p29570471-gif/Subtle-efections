@@ -1,0 +1,15 @@
+name: Build mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: git clone --depth 1 https://github.com/WandersTest3/Pojarush_Test3 /tmp/poja
+      - run: cargo install --path /tmp/poja/horizon/crates/cargo-horizon-mod
+      - run: cargo horizon-mod build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hmod
+          path: target/horizon-mod/*.hmod
