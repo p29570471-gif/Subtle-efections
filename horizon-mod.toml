@@ -1,0 +1,11 @@
+id = "poeira_correr"
+name = "Poeira ao Correr"
+version = "1.0.0"
+description = "Levanta poeira nos pes enquanto voce corre."
+authors = ["Jogador"]
+api = "0.1"
+side = "client"
+capabilities = ["render", "game-read"]
+experimental = ["render"]
+minecraft = "26.3"
+license = "MIT"
